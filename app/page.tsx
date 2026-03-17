@@ -20,7 +20,7 @@ interface Bot {
   timeoutId?: NodeJS.Timeout;
 }
 
-export default function McdBotAssessment() {
+export default function BotController() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [bots, setBots] = useState<Bot[]>([]);
   const [orderCount, setOrderCount] = useState(1);
@@ -32,10 +32,10 @@ export default function McdBotAssessment() {
 
     setOrders(prev => {
       if (type === 'NORMAL') return [...prev, newOrder];
-      const lastVipIndex = prev.findLastIndex(o => o.type === 'VIP' && o.status === 'PENDING');
-      const updated = [...prev];
-      updated.splice(lastVipIndex + 1, 0, newOrder);
-      return updated;
+      const vip = prev.findLastIndex(o => o.type === 'VIP' && o.status === 'PENDING');
+      const update = [...prev];
+      update.splice(vip + 1, 0, newOrder);
+      return update;
     });
   };
 
@@ -89,7 +89,7 @@ export default function McdBotAssessment() {
   return (
     <main className="p-4 md:p-8 max-w-7xl mx-auto bg-gray-50 min-h-screen font-sans">
       <header className="text-center mb-8">
-        <h1 className="text-4xl font-black text-red-600 tracking-tight">ASSESSTMENT BOT CONTROLLER</h1>
+        <h1 className="text-4xl font-black text-red-600 tracking-tight">BOT CONTROLLER</h1>
         <p className="text-gray-500 font-medium italic">Automation Prototype</p>
       </header>
 
@@ -112,7 +112,7 @@ export default function McdBotAssessment() {
         
 <div className="flex flex-col bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
   <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
-    <h2 className="font-bold text-gray-700 uppercase tracking-wider text-sm">Pending Queue</h2>
+    <h2 className="font-bold text-gray-700 uppercase tracking-wider text-sm">Pending ORDER</h2>
     <span className="bg-gray-200 text-gray-700 text-xs font-bold px-2.5 py-1 rounded-full">
       {orders.filter(o => o.status !== 'COMPLETED').length}
     </span>
@@ -197,7 +197,7 @@ export default function McdBotAssessment() {
 
 <div className="flex flex-col bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
   <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
-    <h2 className="font-bold text-gray-700 uppercase tracking-wider text-sm">Completed</h2>
+    <h2 className="font-bold text-gray-700 uppercase tracking-wider text-sm">Completed Order</h2>
     <span className="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">
       {orders.filter(o => o.status === 'COMPLETED').length}
     </span>
